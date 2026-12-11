@@ -92,8 +92,9 @@
 <body>
 <h1 id="créer-un-compte">créer un compte</h1>
 <p>aller sur le lien <a href="https://www.pythonanywhere.com/"
-target="_blanck">https://www.pythonanywhere.com/</a> <br> et créer un
-compte</p>
+target="_banck">https://www.pythonanywhere.com/</a> <br> et créer un <a
+href="https://www.pythonanywhere.com/registration/register/beginner/"
+target="_banck">compte gratuit</a></p>
 <figure>
 <img src="img_flask/pythonAnyWhere2_1.png" style="width:22cm"
 alt="pythonAnyWhere : le tableau de bord : “dashboard”" />
@@ -103,49 +104,41 @@ alt="pythonAnyWhere : le tableau de bord : “dashboard”" />
 <p>il faudra chercher dans vos “emails” et confirmer la création de
 votre compte</p>
 <h1 id="créer-la-base-de-données">créer la base de données</h1>
-<p>aller sur le lien “database”</p>
+<p>le lien “database” n’est plus autorisé dans la version gratuite
+depuis 2025</p>
+<p>Pour la base de données, vous utiliserez <strong>SQLite</strong>.</p>
+<p>Utilisez le document ci-joint pour adapter votre code dans
+<strong>app.py</strong> et dans le fichier SQL
+<strong>“sql_projet.sql”</strong></p>
+<p>Dans le tableau de bord (dashboard), ouvrir un terminal (<em>Bash
+console</em>)</p>
+<ul>
+<li>Connectez-vous à la base de données SQLite ( <em>sqlite3
+database.db</em> )</li>
+<li>Recopier le SQL dans ce terminal pour supprimer/créer les tables
+puis insérer les enregistrements de votre jeu de test</li>
+</ul>
 <figure>
-<img src="img_flask/pythonAnyWhere2_2.png" style="width:15cm"
+<img src="img_flask/pythonAnyWhere26_1.png" style="width:15cm"
 alt="pythonAnyWhere : init BDD" />
 <figcaption aria-hidden="true">pythonAnyWhere : init BDD</figcaption>
 </figure>
-<p>“initialize mysql” : mettre un autre mot de passe que celui du compte
-car le mot de passe est en clair dans le code de l’application</p>
-<figure>
-<img src="img_flask/pythonAnyWhere2_3.png" style="width:15cm"
-alt="pythonAnyWhere : init BDD" />
-<figcaption aria-hidden="true">pythonAnyWhere : init BDD</figcaption>
-</figure>
-<p>une fois le compte créé, recopier dans un fichier (voir exemple
-ci-dessus) : le nom du “host”, le nom du “Username”, le nom de la base
-de données “database” et le mot de passe “password”</p>
-<p><br></p>
-<p>cliquer sur la base de données (<em>amillet2$default</em> dans
-l’exemple)</p>
-<p><br> Un terminal connecté à mysql s’ouvre</p>
-<figure>
-<img src="img_flask/pythonAnyWhere2_4.png" style="width:15cm"
-alt="pythonAnyWhere : init BDD" />
-<figcaption aria-hidden="true">pythonAnyWhere : init BDD</figcaption>
-</figure>
-<p>recopier le SQL pour supprimer/créer les tables puis insérer les
-enregistrements de votre jeu de test</p>
-<p><br></p>
 <p>revenir sur le tableau de bord (dashboard) , en cliquant dans le
 terminal sur le lien en haut à gauche</p>
 <h1 id="télécharger-son-application">télécharger son application</h1>
-<p>télécharger l’application ; dans le <strong>DashBoard</strong>
-sélectionner <strong>Browse Files</strong></p>
+<p>téléverser (« déposer ») l’application ; dans le
+<strong>DashBoard</strong> sélectionner <strong>Browse
+Files</strong></p>
 <p><br></p>
 <p>faire une archive “.zip” de votre application</p>
 <p><br></p>
-<p>télécharger ce fichier sur le serveur
+<p>téléverser (« déposer ») ce fichier sur le serveur
 <strong>pythonAnyWhere</strong></p>
 <figure>
 <img src="img_flask/pythonAnyWhere2_5_2.png" style="width:15cm"
-alt="pythonAnyWhere : télécharger un fichier zip avec votre application" />
-<figcaption aria-hidden="true">pythonAnyWhere : télécharger un fichier
-zip avec votre application</figcaption>
+alt="pythonAnyWhere : téléverser (« déposer ») un fichier zip avec votre application" />
+<figcaption aria-hidden="true">pythonAnyWhere : téléverser (« déposer »)
+un fichier zip avec votre application</figcaption>
 </figure>
 <p><br></p>
 <p>Ouvrir une console (terminal) sur le serveur
@@ -163,7 +156,7 @@ fichier zip avec votre application</figcaption>
 gauche</p>
 <h1 id="lancer-lapplication">lancer l’application</h1>
 <p>Remarque : vos 2 terminaux sont accessibles depuis le “dashboard” :
-un connecté à votre base de données mysql, l’autre terminal “bash” à la
+un connecté à votre base de données SQLite, l’autre terminal “bash” à la
 racine de l’application</p>
 <figure>
 <img src="img_flask/pythonAnyWhere2_7.png" style="width:15cm"
@@ -198,11 +191,11 @@ mettre le projet à la racine</li>
 fichier de configuration</h2>
 <p>Depuis le “DashBoard”, sélectionner le lien “web” dans le menu</p>
 <p><br></p>
-<p>Dans : le Configuration for &lt;login.pythonanywhere.com&gt;</p>
+<p>Dans la section « Configuration for …/ Code: »
+&lt;login.pythonanywhere.com&gt;</p>
 <p>Rechercher :</p>
-<p>WSGI configuration <a
-href="file:/var/www/login_pythonanywhere_com_wsgi.py"
-class="uri">file:/var/www/login_pythonanywhere_com_wsgi.py</a></p>
+<p>WSGI configuration file :
+<code>/var/www/login_pythonanywhere_com_wsgi.py</code></p>
 <figure>
 <img src="img_flask/pythonAnyWhere_4.png"
 alt="pythonAnyWhere : fichier de configuration du point d’entrée" />
@@ -215,19 +208,23 @@ du point d’entrée</figcaption>
 lancer l’application ne s’appelle pas app.py et que l’instance de
 l’objet Flask ne s’appelle pas app, il faut modifier la dernière
 ligne)</p>
-<pre><code>import sys
-path = &#39;/home/amillet&#39;
-if path not in sys.path:
-   sys.path.insert(0, path)
-
-from app import app as application</code></pre>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># add your project directory to the sys.path</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>project_home <span class="op">=</span> <span class="st">&#39;/home/login&#39;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> project_home <span class="kw">not</span> <span class="kw">in</span> sys.path:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    sys.path <span class="op">=</span> [project_home] <span class="op">+</span> sys.path</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># import flask app but need to call it &quot;application&quot; for WSGI to work</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> app <span class="im">import</span> app <span class="im">as</span> application  <span class="co"># noqa</span></span></code></pre></div>
 <p><br></p>
 <p>Dans la dernière version testée, il faut remplacer le code dans le
 fichier par celui ci-dessus.</p>
 <figure>
 <img src="img_flask/pythonAnyWhere_6.png" style="width:10cm"
-alt="derniere test fait sur pythonanywhere" />
-<figcaption aria-hidden="true">derniere test fait sur
+alt="dernier test fait sur pythonanywhere" />
+<figcaption aria-hidden="true">dernier test fait sur
 pythonanywhere</figcaption>
 </figure>
 <p><br></p>
@@ -251,32 +248,23 @@ du point d’entrée (ancienne version)</figcaption>
 données</h1>
 <p>Votre application doit absolument <strong>ouvrir et fermer la
 connexion</strong> à chaque requête HTTP pour éviter les fuites de
-mémoires.</p>
-<p>L’hébergeur pythonAnyWhere stoppe les connexions après un petit
-moment.</p>
+mémoire.</p>
 <p>Exemple de code dans votre application (voir les TPs)</p>
-<pre><code>@app.teardown_appcontext
+<pre><code># Chemin du fichier SQLite (créé automatiquement à côté de app.py)
+DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), &#39;database.db&#39;)
+
+@app.teardown_appcontext
 def close_connection(exception):
     db = getattr(g, &#39;_database&#39;, None)
     if db is not None:
         db.close()
+
 def get_db():
     db = getattr(g, &#39;_database&#39;, None)
     if db is None:
-        #db = g._database = sqlite3.connect(DATABASE)
-        db = g._database = pymysql.connect(
-            #host=&quot;localhost&quot;,     # ou serveurmysql à l&#39;iut
-            #user=&quot;votreLogin&quot;,
-            #password=&quot;votreMotDePasse&quot;,
-            #database=&quot;BDD_votreLogin&quot;,
-            user=&quot;amillet2&quot;,
-            host=&quot;amillet2.mysql.pythonanywhere-services.com&quot;,
-            passwd=&quot;####mdp####&quot;,
-            database=&quot;amillet2$default&quot;,
-
-            charset=&#39;utf8mb4&#39;,
-            cursorclass=pymysql.cursors.DictCursor
-        )
+        db = g._database = sqlite3.connect(DATABASE)
+        db.row_factory = sqlite3.Row  # équivalent du DictCursor de pymysql
+        db.execute(&quot;PRAGMA foreign_keys = ON&quot;)
     return db</code></pre>
 <ul>
 <li>recharger votre application</li>
@@ -302,31 +290,15 @@ dans le menu</p>
 </ul>
 <figure>
 <img src="img_flask/pythonAnyWhere_5_1.png"
-alt="pythonAnyWhere : fichierd de log" />
-<figcaption aria-hidden="true">pythonAnyWhere : fichierd de
+alt="pythonAnyWhere : fichier de log" />
+<figcaption aria-hidden="true">pythonAnyWhere : fichier de
 log</figcaption>
 </figure>
 <ul>
-<li><p>cliquer sur le fichier “pythonanaywhere.com.error.log” pour voir
-le fichier de log avec les erreurs (équivalent aux erreurs dans une
-console)</p></li>
-<li><p>exemple de message d’erreurs</p></li>
+<li>cliquer sur le fichier “login.pythonanywhere.com.error.log” pour
+voir le fichier de log avec les erreurs (équivalent aux erreurs dans une
+console)</li>
 </ul>
-<pre><code>2021-12-05 10:14:12,020: Error running WSGI application
-2021-12-05 10:14:12,021: ModuleNotFoundError: No module named &#39;pymysql&#39;
-2021-12-05 10:14:12,021:   File &quot;/var/www/amillet2_pythonanywhere_com_wsgi.py&quot;, line 16, in &lt;module&gt;
-2021-12-05 10:14:12,021:     from app import app as application  # noqa
-2021-12-05 10:14:12,022: 
-2021-12-05 10:14:12,022:   File &quot;/home/amillet2/app.py&quot;, line 5, in &lt;module&gt;
-2021-12-05 10:14:12,022:     import pymysql.cursors
-2021-12-05 10:14:12,022: ***************************************************
-2021-12-05 10:14:12,022: If you&#39;re seeing an import error and don&#39;t know why,
-2021-12-05 10:14:12,022: we have a dedicated help page to help you debug: 
-2021-12-05 10:14:12,022: https://help.pythonanywhere.com/pages/DebuggingImportError/
-2021-12-05 10:14:12,022: ***************************************************</code></pre>
-<p>dans ce cas d’erreur, il faut installer <strong>pymysql</strong></p>
-<pre><code>pip install pymysql</code></pre>
-<p>et recharger l’application</p>
 <!--
 mysqldump -u yourusername -h yourusername.mysql.pythonanywhere-services.com --set-gtid-purged=OFF --no-tablespaces 'yourusername$dbname'  > db-backup.sql
 echo sauvegarde_$(date +%Y-%m-%d-%H.%M.%S).sql
@@ -337,39 +309,18 @@ crontab https://devanswers.co/backup-mysql-databases-linux-command-line/
 <h1 id="annexes-les-erreurs-classiques">ANNEXES : les erreurs
 classiques</h1>
 <ul>
-<li>installer <strong>pymysql</strong></li>
 <li>bien configurer la connexion à la base de données</li>
+<li>remplacer <code>%s</code> par <code>?</code> dans le fichier
+<em>app.py</em></li>
 </ul>
 <hr />
 <p><br></p>
 <ul>
-<li>vider les fichers de log sur pythonanywhere</li>
+<li>vider les fichiers de log sur pythonanywhere</li>
 </ul>
 <pre><code>echo &#39;&#39; &gt; /var/log/amillet3.pythonanywhere.com.error.log
 echo &#39;&#39; &gt; /var/log/amillet3.pythonanywhere.com.server.log
 rm -rf ~/.cache</code></pre>
-<ul>
-<li>message d’erreur pour une connexion à la base de données
-mauvaise</li>
-</ul>
-<pre><code>2022-01-29 15:55:55,477: Error running WSGI application
-2022-01-29 15:55:55,477: ModuleNotFoundError: No module named &#39;pymysql&#39;
-2022-01-29 15:55:55,478:   File &quot;/var/www/amillet3_pythonanywhere_com_wsgi.py&quot;, line 16, in &lt;module&gt;
-2022-01-29 15:55:55,478:     from file_app import app as application  # noqa
-2022-01-29 15:55:55,478: 
-2022-01-29 15:55:55,478:   File &quot;/home/amillet3/projet_biblio/file_app.py&quot;, line 8, in &lt;module&gt;
-2022-01-29 15:55:55,478:     from controllers.auth_security import *
-2022-01-29 15:55:55,479: 
-2022-01-29 15:55:55,479:   File &quot;/home/amillet3/projet_biblio/controllers/auth_security.py&quot;, line 8, in &lt;module&gt;
-2022-01-29 15:55:55,479:     from connexion_db import get_db
-2022-01-29 15:55:55,481: 
-2022-01-29 15:55:55,481:   File &quot;/home/amillet3/projet_biblio/connexion_db.py&quot;, line 3, in &lt;module&gt;
-2022-01-29 15:55:55,481:     import pymysql.cursors
-2022-01-29 15:55:55,481: ***************************************************
-2022-01-29 15:55:55,482: If you&#39;re seeing an import error and don&#39;t know why,
-2022-01-29 15:55:55,482: we have a dedicated help page to help you debug: 
-2022-01-29 15:55:55,482: https://help.pythonanywhere.com/pages/DebuggingImportError/
-2022-01-29 15:55:55,482: ***************************************************</code></pre>
 <hr />
 <p>bien configurer le fichier
 <code>/var/www/login_pythonanywhere_com_wsgi.py</code></p>
@@ -403,24 +354,24 @@ mauvaise</li>
     │       └── commandes
     └──file_app.py
     └──connexion_db.py </code></pre>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># This file contains the WSGI configuration required to serve up your</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co"># web application at http://&lt;your-username&gt;.pythonanywhere.com/</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># It works by setting the variable &#39;application&#39; to a WSGI handler of some</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># description.</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># The below has been auto-generated for your Flask project</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># add your project directory to the sys.path</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>project_home <span class="op">=</span> <span class="st">&#39;/home/amillet3/projet_biblio&#39;</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> project_home <span class="kw">not</span> <span class="kw">in</span> sys.path:</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    sys.path <span class="op">=</span> [project_home] <span class="op">+</span> sys.path</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="co"># import flask app but need to call it &quot;application&quot; for WSGI to work</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> file_app <span class="im">import</span> app <span class="im">as</span> application  <span class="co"># noqa</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># This file contains the WSGI configuration required to serve up your</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># web application at http://&lt;your-username&gt;.pythonanywhere.com/</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># It works by setting the variable &#39;application&#39; to a WSGI handler of some</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># description.</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># The below has been auto-generated for your Flask project</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># add your project directory to the sys.path</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>project_home <span class="op">=</span> <span class="st">&#39;/home/amillet3/projet_biblio&#39;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> project_home <span class="kw">not</span> <span class="kw">in</span> sys.path:</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    sys.path <span class="op">=</span> [project_home] <span class="op">+</span> sys.path</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># import flask app but need to call it &quot;application&quot; for WSGI to work</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> file_app <span class="im">import</span> app <span class="im">as</span> application  <span class="co"># noqa</span></span></code></pre></div>
 <h1 id="annexe-utilisation-de-dotenv">ANNEXE : Utilisation de
 <strong>dotenv</strong></h1>
 <p>Documentation de <a href="https://pypi.org/project/python-dotenv/"
@@ -429,53 +380,53 @@ target="_blank">dotenv</a><br />
 <p>Commencer par installer le paquet :</p>
 <pre><code>pip install python-dotenv</code></pre>
 <p>Modifier un peu le début du fichier <code>app.py</code></p>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#! /usr/bin/python</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># -*- coding:utf-8 -*-</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> Flask, request, render_template, redirect, flash</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> Flask(<span class="va">__name__</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>app.secret_key <span class="op">=</span> <span class="st">&#39;une cle(token) : grain de sel(any random string)&#39;</span></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> session, g</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pymysql.cursors</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os                                 <span class="co"># à ajouter</span></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv            <span class="co"># à ajouter</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>load_dotenv()                             <span class="co"># à ajouter</span></span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_db():</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">&#39;db&#39;</span> <span class="kw">not</span> <span class="kw">in</span> g:</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>        g.db <span class="op">=</span>  pymysql.<span class="ex">connect</span>(</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>            host<span class="op">=</span>os.environ.get(<span class="st">&quot;HOST&quot;</span>),                <span class="co"># à modifier</span></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>            user<span class="op">=</span>os.environ.get(<span class="st">&quot;LOGIN&quot;</span>),               <span class="co"># à modifier</span></span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>            password<span class="op">=</span>os.environ.get(<span class="st">&quot;PASSWORD&quot;</span>),        <span class="co"># à modifier</span></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>            database<span class="op">=</span>os.environ.get(<span class="st">&quot;DATABASE&quot;</span>),        <span class="co"># à modifier</span></span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>            charset<span class="op">=</span><span class="st">&#39;utf8mb4&#39;</span>,</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>            cursorclass<span class="op">=</span>pymysql.cursors.DictCursor</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g.db</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="at">@app.teardown_appcontext</span></span>
-<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> teardown_db(exception):</span>
-<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> g.pop(<span class="st">&#39;db&#39;</span>, <span class="va">None</span>)</span>
-<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> db <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
-<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        db.close()</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#! /usr/bin/python</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># -*- coding:utf-8 -*-</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> Flask, request, render_template, redirect, flash</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> Flask(<span class="va">__name__</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>app.secret_key <span class="op">=</span> <span class="st">&#39;une cle(token) : grain de sel(any random string)&#39;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> flask <span class="im">import</span> session, g</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pymysql.cursors</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os                                 <span class="co"># à ajouter</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv            <span class="co"># à ajouter</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>load_dotenv()                             <span class="co"># à ajouter</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_db():</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">&#39;db&#39;</span> <span class="kw">not</span> <span class="kw">in</span> g:</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        g.db <span class="op">=</span>  pymysql.<span class="ex">connect</span>(</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>            host<span class="op">=</span>os.environ.get(<span class="st">&quot;HOST&quot;</span>),                <span class="co"># à modifier</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>            user<span class="op">=</span>os.environ.get(<span class="st">&quot;LOGIN&quot;</span>),               <span class="co"># à modifier</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>            password<span class="op">=</span>os.environ.get(<span class="st">&quot;PASSWORD&quot;</span>),        <span class="co"># à modifier</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>            database<span class="op">=</span>os.environ.get(<span class="st">&quot;DATABASE&quot;</span>),        <span class="co"># à modifier</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>            charset<span class="op">=</span><span class="st">&#39;utf8mb4&#39;</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>            cursorclass<span class="op">=</span>pymysql.cursors.DictCursor</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g.db</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="at">@app.teardown_appcontext</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> teardown_db(exception):</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> g.pop(<span class="st">&#39;db&#39;</span>, <span class="va">None</span>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> db <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>        db.close()</span></code></pre></div>
 <p>Créez un fichier <code>.env</code> à la racine du projet (au même
 niveau que <code>app.py</code>)</p>
-<pre><code>HOST=&quot;localhost&quot;,  
+<pre><code>HOST=&quot;localhost&quot;
 PASSWORD=&quot;secret&quot;
 LOGIN=&quot;login&quot;
 DATABASE=&quot;BDD_login&quot;</code></pre>
 <p><br></p>
 <p>Sur <em>pythonanywhere</em>, remplacer :</p>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>load_dotenv()</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>load_dotenv()</span></code></pre></div>
 <p>par 2 lignes comme celles ci-dessous (<a
 href="https://stackoverflow.com/questions/61832997/reading-environment-variables-from-env-file-in-pythonanywhere-com"
 target="_blank">voir stackoverflow</a>) :</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>project_folder <span class="op">=</span> os.path.expanduser(<span class="st">&#39;~/sae_s2_2024&#39;</span>)  <span class="co"># adjust as appropriate (avec le dossier où se trouve le fichier .env et app.py)</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>load_dotenv(os.path.join(project_folder, <span class="st">&#39;.env&#39;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>project_folder <span class="op">=</span> os.path.expanduser(<span class="st">&#39;~/sae_s2_2024&#39;</span>)  <span class="co"># adjust as appropriate (avec le dossier où se trouve le fichier .env et app.py)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>load_dotenv(os.path.join(project_folder, <span class="st">&#39;.env&#39;</span>))</span></code></pre></div>
 </body>
 </html>
