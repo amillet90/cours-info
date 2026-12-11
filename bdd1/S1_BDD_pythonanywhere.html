@@ -107,9 +107,9 @@ votre compte</p>
 <p>le lien “database” n’est plus autorisé dans la version gratuite
 depuis 2025</p>
 <p>Pour la base de données, vous utiliserez <strong>SQLite</strong>.</p>
-<p>Utilisez le document ci-joint pour adapter votre code dans
-<strong>app.py</strong> et dans le fichier SQL
-<strong>“sql_projet.sql”</strong></p>
+<p>Utilisez <a href="sqlite_doc_python.html" target="_banck">le document
+ci-joint</a> pour adapter votre code dans <strong>app.py</strong> et
+dans le fichier SQL <strong>“sql_projet.sql”</strong></p>
 <p>Dans le tableau de bord (dashboard), ouvrir un terminal (<em>Bash
 console</em>)</p>
 <ul>
@@ -152,10 +152,10 @@ alt="pythonAnyWhere : désarchiver votre fichier zip avec votre application" />
 <figcaption aria-hidden="true">pythonAnyWhere : désarchiver votre
 fichier zip avec votre application</figcaption>
 </figure>
-<p>puis revenir au “dashboard”, toujours avec le lien en haut à
+<p>puis revenir au “DashBoard”, toujours avec le lien en haut à
 gauche</p>
 <h1 id="lancer-lapplication">lancer l’application</h1>
-<p>Remarque : vos 2 terminaux sont accessibles depuis le “dashboard” :
+<p>Remarque : vos 2 terminaux sont accessibles depuis le “DashBoard” :
 un connecté à votre base de données SQLite, l’autre terminal “bash” à la
 racine de l’application</p>
 <figure>
@@ -164,7 +164,7 @@ alt="pythonAnyWhere : préparer et lancer l’application" />
 <figcaption aria-hidden="true">pythonAnyWhere : préparer et lancer
 l’application</figcaption>
 </figure>
-<p>dans le <strong>DashBoard</strong> sélectionner (cliquer)
+<p>Dans le <strong>DashBoard</strong> sélectionner (cliquer)
 <strong>open web app</strong></p>
 <p>puis</p>
 <ul>
@@ -250,22 +250,23 @@ données</h1>
 connexion</strong> à chaque requête HTTP pour éviter les fuites de
 mémoire.</p>
 <p>Exemple de code dans votre application (voir les TPs)</p>
-<pre><code># Chemin du fichier SQLite (créé automatiquement à côté de app.py)
-DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), &#39;database.db&#39;)
-
-@app.teardown_appcontext
-def close_connection(exception):
-    db = getattr(g, &#39;_database&#39;, None)
-    if db is not None:
-        db.close()
-
-def get_db():
-    db = getattr(g, &#39;_database&#39;, None)
-    if db is None:
-        db = g._database = sqlite3.connect(DATABASE)
-        db.row_factory = sqlite3.Row  # équivalent du DictCursor de pymysql
-        db.execute(&quot;PRAGMA foreign_keys = ON&quot;)
-    return db</code></pre>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chemin du fichier SQLite (créé automatiquement à côté de app.py)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>DATABASE <span class="op">=</span> os.path.join(os.path.dirname(os.path.abspath(<span class="va">__file__</span>)), <span class="st">&#39;database.db&#39;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">@app.teardown_appcontext</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> close_connection(exception):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> <span class="bu">getattr</span>(g, <span class="st">&#39;_database&#39;</span>, <span class="va">None</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> db <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        db.close()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_db():</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    db <span class="op">=</span> <span class="bu">getattr</span>(g, <span class="st">&#39;_database&#39;</span>, <span class="va">None</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> db <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        db <span class="op">=</span> g._database <span class="op">=</span> sqlite3.<span class="ex">connect</span>(DATABASE)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        db.row_factory <span class="op">=</span> sqlite3.Row  <span class="co"># équivalent du DictCursor de pymysql</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        db.execute(<span class="st">&quot;PRAGMA foreign_keys = ON&quot;</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> db</span></code></pre></div>
 <ul>
 <li>recharger votre application</li>
 </ul>
