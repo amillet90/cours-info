@@ -1,5 +1,3 @@
--- L'ordre des instructions n'est pas correct volontairement
-
 INSERT INTO LIGNE VALUES 
 (1,4,12),(1,9,4),(1,12,4),
 (1,15,4),(2,3,6),(2,6,6),
@@ -16,13 +14,13 @@ INSERT INTO COMMANDE VALUES
 (10,'2023-12-11',2);
 
 INSERT INTO ARTICLE VALUES 
-(1,'Gâteaux chocolat ( pâtisserie)',5.25),(2,'gâteau fraise (pâtisserie)',5.25),(3,'Mouchoir ( hygiène)',2.54),
-(4,'Coca cola ( boisson )',1.52),(5,'Salade ( légume )',2.00),(6,'Choux ( légume )',2.50),
-(7,'Pomme de terre ( légume )',1.50),(8,'Tomate ( légume )',1.50),(9,'Haricot ( légume )',6.50),
-(10,'Potiron ( légume )',3.00),(11,'Poireau ( légume )',1.50),(12,'Fenouil ( légume )',3.00),
-(13,'Pissenlit ( légume )',5.00),(14,'Petit pois ( légume )',6.00),(15,'Poivron ( légume )',3.00),
-(16,'Radis ( légume )',2.00),(17,'Pomme ( fruit )',3.00),(18,'Perrier ( 1L eau )',1.50),
-(19,'Vittel ( 1L eau )',1.80);
+(1,'Gâteaux chocolat ( pâtisserie)',5.25),(2,'gâteau fraise (pâtisserie) ',5.25),(3,'Mouchoir ( hygiène)',2.54),
+(4,'Coca cola ( boisson )',1.52),(5,'Salade ( légume ) ',2.00),(6,'Choux ( légume ) ',2.50),
+(7,'Pomme de terre ( légume ) ',1.50),(8,'Tomate ( légume ) ',1.50),(9,'Haricot ( légume ) ',6.50),
+(10,'Potiron ( légume ) ',3.00),(11,'Poireau ( légume ) ',1.50),(12,'Fenouil ( légume ) ',3.00),
+(13,'Pissenlit ( légume ) ',5.00),(14,'Petit pois ( légume ) ',6.00),(15,'Poivron ( légume ) ',3.00),
+(16,'Radis ( légume ) ',2.00),(17,'Pomme ( fruit ) ',3.00),(18,'Perrier ( 1L eau ) ',1.50),
+(19,'Vittel ( 1L eau ) ',1.00);
 
 INSERT INTO CLIENT VALUES 
 (1,'Mutz','Ruelisheim'),(2,'Rato','Besancon'),(3,'Goerig','Walheim'),
@@ -31,6 +29,7 @@ INSERT INTO CLIENT VALUES
 (10,'TYRODE','Valdoie'),(11,'ALANKAYA','Bavilliers'),(12,'DAROSEY','Essert'),
 (13,'duguet','Belfort'),(14,'ESSENBURGER','Belfort'),(15,'JAOUEN','Sevenans'),
 (16,'molin','Belfort'),(17,'AMGHAR','Belfort'),(18,'BOUCHAUD','Belfort'),
-(19,'COTTARD','Belfort'),(20,'dirand','Valdoie'),(21,'LAMOTTE','Belfort'),
-(22,'METTEY','Belfort'),(23,'WOLF','Belfort'),(24,'BISMUTH','Belfort'),
-(25,'chaillet','Belfort'),(26,'DECOCK','Belfort');
+(19,'COTTARD','Belfort'),(20,'LAMOTTE','Belfort'),(21,'METTEY','Belfort'),
+(22,'WOLF','Belfort'),(23,'BISMUTH','Belfort'),(24,'chaillet','Belfort'),
+(25,'DECOCK','Belfort');
+
