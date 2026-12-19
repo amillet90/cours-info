@@ -8,12 +8,21 @@
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    span.underline{text-decoration: underline;}
-    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
     pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span { line-height: 1.25; }
     pre > code.sourceCode > span:empty { height: 1.2em; }
     .sourceCode { overflow: visible; }
     code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -24,7 +33,7 @@
     }
     @media print {
     pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
     }
     pre.numberSource code
       { counter-reset: source-line 0; }
@@ -272,11 +281,28 @@ même chose mais c’est bien plus compliqué sur MySQL)</p>
 <ol type="1">
 <li><span class="orange">Exo 1 . Écrivez une procédure PL/SQL de nom
 “SupprimerEmployes70ansOuPlus” qui supprime tous les employés de la
-table EMPLOYE qui ont 70 ans ou plus et qui affiche le nombre de lignes
-qui ont été supprimées ou le message ‘Aucun employé supprimé’ si aucun
-employé n’a plus de 70 ans. <strong>Faire une démonstration (validation)
-dans un terminal.</strong>.</span></li>
+table <code>Employe</code> âgés de 70 ans ou plus, puis affiche le
+nombre de lignes supprimées le message <em>« Aucun employé supprimé
+»</em> si aucun employé n’a 70 ans ou plus. <strong>Faire une
+démonstration (validation) dans un terminal.</strong></span></li>
 </ol>
+<h3 id="version-1">Version 1</h3>
+<ul>
+<li>Supprimer toutes les personnes de plus de 70 ans avec une seule
+requête ;</li>
+<li>récupérer le nombre d’enregistrements supprimés dans une variable
+avec <a
+href="https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/information-functions/row_count"
+target="blank">ROWCOUNT()</a> ;</li>
+<li>utiliser une condition pour afficher le bon message.</li>
+</ul>
+<h3 id="version-2-pour-les-plus-rapides">Version 2 (pour les plus
+rapides)</h3>
+<ul>
+<li>Utiliser un curseur sur tous les employés ;</li>
+<li>tester l’âge des employés un par un ;</li>
+<li>incrémenter un compteur lors des suppressions.</li>
+</ul>
 <p><br></p>
 <p>Faire valider votre script en affichant dans un terminal :</p>
 <div class="sourceCode" id="cb3"><pre
