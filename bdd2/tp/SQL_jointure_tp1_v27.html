@@ -535,11 +535,11 @@ commandés en 2023 qui sont dans la liste des produits commandés en
 +----------------------+-------------+---------------+------------+</code></pre>
 <ul>
 <li><strong>R10</strong> : Afficher le nombre de commandes de chaque
-client en 2023. Si le nombre de commande est 0, le résultat affiché doit
-être “null”, utiliser la fonction “<a
+client en 2023. Si le nombre de commande est 0, le résultat affiché pour
+l’année est “null”, utiliser la fonction “<a
 href="https://www.w3schools.com/Sql/trymysql.asp?filename=trysql_func_mysql_coalesce"
-target="_blank">coalesce</a>” pour remplacer “null” par “0” ; Utiliser
-la fonction “<a
+target="_blank">coalesce</a>” pour remplacer “null” par “pas de
+commande” ; Utiliser la fonction “<a
 href="https://www.w3schools.com/Sql/func_mysql_ifnull.asp"
 target="_blank">ifnull</a>” qui ressemble à “coalesce” pour afficher
 “pas de commande” au lieu de “null”.<br />
@@ -551,30 +551,30 @@ nom des clients.</li>
 +--------------+------------+-----------------+
 | Rato         |          3 | 2023            |
 | Mutz         |          2 | 2023            |
-| Walter       |          1 | 2023            |
 | Goerig       |          1 | 2023            |
-| AMGHAR       |          0 | pas de commande |
-| dirand       |          0 | pas de commande |
-| SAINT DIZIER |          0 | pas de commande |
-| WOLF         |          0 | pas de commande |
-| TYRODE       |          0 | pas de commande |
-| DECOCK       |          0 | pas de commande |
-| duguet       |          0 | pas de commande |
-| molin        |          0 | pas de commande |
-| COTTARD      |          0 | pas de commande |
-| PETIT        |          0 | pas de commande |
-| METTEY       |          0 | pas de commande |
-| TERRAT       |          0 | pas de commande |
-| chaillet     |          0 | pas de commande |
-| DAROSEY      |          0 | pas de commande |
-| JAOUEN       |          0 | pas de commande |
-| BOUCHAUD     |          0 | pas de commande |
-| PAUTOT       |          0 | pas de commande |
-| LAMOTTE      |          0 | pas de commande |
-| SALVI        |          0 | pas de commande |
-| BISMUTH      |          0 | pas de commande |
+| Walter       |          1 | 2023            |
 | ALANKAYA     |          0 | pas de commande |
+| AMGHAR       |          0 | pas de commande |
+| BISMUTH      |          0 | pas de commande |
+| BOUCHAUD     |          0 | pas de commande |
+| chaillet     |          0 | pas de commande |
+| COTTARD      |          0 | pas de commande |
+| DAROSEY      |          0 | pas de commande |
+| DECOCK       |          0 | pas de commande |
+| dirand       |          0 | pas de commande |
+| duguet       |          0 | pas de commande |
 | ESSENBURGER  |          0 | pas de commande |
+| JAOUEN       |          0 | pas de commande |
+| LAMOTTE      |          0 | pas de commande |
+| METTEY       |          0 | pas de commande |
+| molin        |          0 | pas de commande |
+| PAUTOT       |          0 | pas de commande |
+| PETIT        |          0 | pas de commande |
+| SAINT DIZIER |          0 | pas de commande |
+| SALVI        |          0 | pas de commande |
+| TERRAT       |          0 | pas de commande |
+| TYRODE       |          0 | pas de commande |
+| WOLF         |          0 | pas de commande |
 +--------------+------------+-----------------+</code></pre>
 <p><br><br><br></p>
 <h1 id="annexe-faire-attention-aux-points-suivants">ANNEXE : faire
@@ -582,9 +582,9 @@ attention aux points suivants :</h1>
 <p><strong>Lors de la création des tables</strong> :</p>
 <p>* Faire attention à l'ordre, on ne crée pas une table avec une
 contrainte sur une table qui n'existe pas.</p>
-<p>* Si un champ utilise l'attribut « AUTO_INCREMENT », ce exige une clé
-(un index), vous oubliez souvent de définir la colonne en clé
-primaire.</p>
+<p>* Si un champ utilise l'attribut « AUTO_INCREMENT », ce champ doit
+être indexé (en pratique, c’est la clé primaire), vous oubliez souvent
+de définir la colonne en clé primaire.</p>
 <p><strong>Lors de la suppression des tables</strong>:<br />
 Faire attention à l'ordre, on ne supprime pas une table qui a sa clé
 primaire utilisée dans une contrainte d'une autre table (clé étrangère
@@ -592,8 +592,8 @@ dans une autre table).<br />
 <strong>Lors de la création des contraintes</strong> sur les clés
 étrangères, en cas d'erreur :</p>
 <p>* Vérifier que vous avez créé le champ de la clé étrangère.</p>
-<p>* Le type des 2 champs reliés par la contrainte doivent être
-identiques (erreur fréquente : « int » relié à « unsigned int »).</p>
+<p>* Le type des 2 champs reliés par la contrainte doit être identiques
+(erreur fréquente : « int » relié à « unsigned int »).</p>
 <p>* ATTENTION aux noms des contraintes : pas de doublons dans la base
 de données (unicité des noms de contraintes dans une base de données),
 exemple « fk_table1_table2 ».</p>
